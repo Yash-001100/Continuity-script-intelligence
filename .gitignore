@@ -9,8 +9,9 @@ __pycache__/
 .env
 .env.*
 
-# Uploads
+# Generated files
 uploads/
+extracted/
 
 # IDE
 .vscode/
