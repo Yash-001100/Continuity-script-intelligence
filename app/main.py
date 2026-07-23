@@ -12,6 +12,12 @@ app = FastAPI(
     version="1.0.0"
 )
 
+# Mount the structured API router (api.py) under /api/v1
+# This activates: /api/v1/health, /api/v1/analyse-script,
+#                 /api/v1/analyse-scene, and all other VERSE endpoints.
+from app.api import router as verse_router  # noqa: E402
+app.include_router(verse_router, prefix="/api/v1")
+
 
 # Upload locations
 SCRIPT_UPLOAD_DIR = "uploads/scripts"
