@@ -1,4 +1,5 @@
 from app.scene_splitter import split_into_scenes
+from app.call_sheet import parse_call_sheet
 from fastapi import FastAPI, UploadFile, File
 from app.parser import extract_text
 import os
@@ -49,5 +50,21 @@ async def parse_script(file: UploadFile = File(...)):
         "filename": file.filename,
         "scene_count": len(scenes),
         "first_scene": scenes[0] if scenes else "No scenes found"
+    }
+
+
+@app.post("/parse-call-sheet")
+async def parse_call_sheet_api(file: UploadFile = File(...)):
+    file_path = os.path.join(UPLOAD_DIR, file.filename)
+
+    with open(file_path, "wb") as buffer:
+        shutil.copyfileobj(file.file, buffer)
+
+    text = extract_text(file_path)
+    data = parse_call_sheet(text)
+
+    return {
+        "filename": file.filename,
+        "call_sheet": data
     }
     
