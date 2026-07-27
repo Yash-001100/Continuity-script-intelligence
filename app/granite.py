@@ -108,6 +108,7 @@ Rules:
 - Note hand usage when specified (left hand, right hand, both hands).
 - Flag any continuity concerns that a script supervisor should track.
 - Do NOT invent information not present in the scene text.
+- For any field with no value, OMIT the key entirely. Never write the string "null", "None", "N/A", or "unknown" as a value — omit the key instead.
 - Respond with raw JSON only — no markdown, no explanations.
 """
 

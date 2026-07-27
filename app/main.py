@@ -1,3 +1,7 @@
+from dotenv import load_dotenv
+
+load_dotenv()
+
 from fastapi import FastAPI, UploadFile, File
 from app.scene_splitter import split_into_scenes
 from app.call_sheet import parse_call_sheet
